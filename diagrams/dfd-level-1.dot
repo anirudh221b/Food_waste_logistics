@@ -1,0 +1,24 @@
+digraph DFD_Level_1 {
+  rankdir=TB;
+  node [fontname="Helvetica", fontsize=10];
+
+  p1 [label="1.0\nAuthenticate\n& Authorize", shape=circle, style=filled, fillcolor="#e8f5e9"];
+  p2 [label="2.0\nRecord Surplus\n& Estimate Meals", shape=circle, style=filled, fillcolor="#e8f5e9"];
+  p3 [label="3.0\nMatch Centre\n& Create Request", shape=circle, style=filled, fillcolor="#e8f5e9"];
+  p4 [label="4.0\nCentre Response\n& Re-match", shape=circle, style=filled, fillcolor="#e8f5e9"];
+  p5 [label="5.0\nTrack Pickup\nLifecycle", shape=circle, style=filled, fillcolor="#e8f5e9"];
+
+  d_users [label="D1: users", shape=cylinder];
+  d_surplus [label="D2: surplus_food", shape=cylinder];
+  d_centres [label="D3: distribution_centre", shape=cylinder];
+  d_donations [label="D4: donation", shape=cylinder];
+
+  p1 -> d_users;
+  p2 -> d_surplus;
+  p2 -> p3 [label="estimated_meals"];
+  d_centres -> p3 [label="capacity, coords"];
+  p3 -> d_donations [label="Pending donation"];
+  p4 -> d_donations [label="Accept / Reject"];
+  p4 -> d_centres [label="Reserve capacity"];
+  p5 -> d_donations [label="Scheduled -> Completed"];
+}

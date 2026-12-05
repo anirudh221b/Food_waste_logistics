@@ -1,0 +1,19 @@
+digraph DFD_Level_0 {
+  rankdir=LR;
+  node [fontname="Helvetica", fontsize=11];
+
+  canteen [label="Canteen Staff", shape=box];
+  centre [label="Distribution Centre", shape=box];
+  collector [label="Collection Staff", shape=box];
+  admin [label="Administrator", shape=box];
+  system [label="Food Waste Logistics\nTracking & Redistribution\nSystem (0.0)", shape=circle, style=filled, fillcolor="#e8f5e9"];
+
+  canteen -> system [label="Surplus Food Details"];
+  system -> canteen [label="Meal Estimate & Status"];
+  system -> centre [label="Donation Request"];
+  centre -> system [label="Accept / Reject & Capacity"];
+  system -> collector [label="Accepted Pickup Queue"];
+  collector -> system [label="Pickup Status Updates"];
+  admin -> system [label="User, Canteen & Centre Mgmt"];
+  system -> admin [label="Redistribution Records"];
+}

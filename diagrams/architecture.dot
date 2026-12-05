@@ -1,0 +1,30 @@
+digraph Three_Tier_Architecture {
+  rankdir=TB;
+  node [fontname="Helvetica", fontsize=11, shape=box, style=filled];
+
+  subgraph cluster_client {
+    label="Presentation Tier (Browser)";
+    fillcolor="#f5f7f4";
+    style=filled;
+    fe [label="frontend/\nindex.html, login.html, dashboard.html\nstyle.css, script.js", fillcolor="#ffffff"];
+  }
+
+  subgraph cluster_app {
+    label="Application Tier (Node.js + Express)";
+    fillcolor="#eef2ec";
+    style=filled;
+    routes [label="backend/routes/\nauth, surplus, canteens, centres, donations, admin", fillcolor="#ffffff"];
+    ctrl [label="backend/controllers/\nValidation, Meal Estimation, Haversine Matching, RBAC", fillcolor="#ffffff"];
+  }
+
+  subgraph cluster_data {
+    label="Data Tier (SQLite)";
+    fillcolor="#e8f5e9";
+    style=filled;
+    db [label="database/database.js + schema.sql\nbetter-sqlite3 (WAL + Foreign Keys + Transactions)", fillcolor="#ffffff"];
+  }
+
+  fe -> routes [label="HTTPS / JSON (fetch)"];
+  routes -> ctrl;
+  ctrl -> db [label="Parameterised Queries"];
+}

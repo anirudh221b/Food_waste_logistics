@@ -1,0 +1,20 @@
+digraph Workflow {
+  rankdir=TB;
+  node [fontname="Helvetica", fontsize=10, shape=box, style=rounded];
+
+  start [label="1. Canteen Staff logs in"];
+  submit [label="2. Submits surplus food (name, weight kg, canteen)"];
+  meals [label="3. Server estimates meals: floor(weight / portion_size)"];
+  match [label="4. Match nearest centre with capacity >= estimated_meals"];
+  offer [label="5. Create Pending donation request"];
+  decision [label="6. Centre accepts or rejects?", shape=diamond];
+  rematch [label="7a. Reject -> Re-offer to next suitable centre"];
+  accept [label="7b. Accept -> Subtract capacity in transaction"];
+  pickup [label="8. Collection Staff: Scheduled -> Collected -> Completed"];
+  audit [label="9. Admin views redistribution history"];
+
+  start -> submit -> meals -> match -> offer -> decision;
+  decision -> rematch [label="Reject"];
+  decision -> accept [label="Accept"];
+  accept -> pickup -> audit;
+}

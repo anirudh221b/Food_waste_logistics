@@ -1,0 +1,17 @@
+digraph State_Transition {
+  rankdir=LR;
+  node [fontname="Helvetica", fontsize=11, shape=box, style=rounded];
+
+  Pending [label="Donation: Pending\n(Pickup: Pending)", style="rounded,filled", fillcolor="#fffaeb"];
+  Rejected [label="Donation: Rejected\n(Re-match next centre)", style="rounded,filled", fillcolor="#fef3f2"];
+  Accepted [label="Donation: Accepted\n(Pickup: Pending)", style="rounded,filled", fillcolor="#ecfdf3"];
+  Scheduled [label="Pickup: Scheduled", style="rounded,filled", fillcolor="#eff8ff"];
+  Collected [label="Pickup: Collected", style="rounded,filled", fillcolor="#eff8ff"];
+  Completed [label="Pickup: Completed", style="rounded,filled", fillcolor="#ecfdf3"];
+
+  Pending -> Accepted [label="Centre Accepts\n(Reserve Capacity)"];
+  Pending -> Rejected [label="Centre Rejects"];
+  Accepted -> Scheduled [label="Collection Staff"];
+  Scheduled -> Collected [label="Collection Staff"];
+  Collected -> Completed [label="Collection Staff"];
+}

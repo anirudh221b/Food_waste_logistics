@@ -1,0 +1,32 @@
+{
+  "name": "food-waste-logistics-tracking-system",
+  "version": "0.1.0",
+  "description": "Food waste logistics tracking and redistribution system for canteens, distribution centres, collection staff and administrators.",
+  "main": "backend/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
+  },
+  "keywords": [
+    "food-waste",
+    "logistics",
+    "redistribution",
+    "express",
+    "sqlite"
+  ],
+  "author": "Anirudh M S, Aditya Raj, Bhanu Prakash, Aditya Narayan",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
