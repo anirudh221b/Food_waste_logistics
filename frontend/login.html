@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In &amp; Register — Food Waste Logistics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="login">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Food Waste Logistics</a>
+      <nav class="nav-actions">
+        <a class="btn btn-secondary btn-sm" href="index.html">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="auth-wrapper">
+      <div class="card">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" id="tab-login" data-tab="login">Sign In</button>
+          <button type="button" class="tab-btn" id="tab-register" data-tab="register">Register</button>
+        </div>
+
+        <div id="auth-alert" class="alert hidden" role="alert"></div>
+
+        <!-- Login Form -->
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" name="email" autocomplete="email" required placeholder="you@example.edu">
+            <span class="field-error" id="err-login-email"></span>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" name="password" autocomplete="current-password" required placeholder="Enter password">
+            <span class="field-error" id="err-login-password"></span>
+          </div>
+          <button type="submit" class="btn btn-primary" id="login-submit">Sign In</button>
+        </form>
+
+        <!-- Registration Form -->
+        <form id="register-form" class="hidden" novalidate>
+          <div class="form-group">
+            <label for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" name="name" required placeholder="Riya Sharma">
+            <span class="field-error" id="err-reg-name"></span>
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email</label>
+            <input type="email" id="reg-email" name="email" autocomplete="email" required placeholder="riya@example.edu">
+            <span class="field-error" id="err-reg-email"></span>
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password (min 8 characters)</label>
+            <input type="password" id="reg-password" name="password" autocomplete="new-password" required placeholder="At least 8 characters">
+            <span class="field-error" id="err-reg-password"></span>
+          </div>
+          <div class="form-group">
+            <label for="reg-role">Role</label>
+            <select id="reg-role" name="role" required>
+              <option value="canteen_staff">Canteen Staff</option>
+              <option value="centre">Distribution Centre Staff</option>
+              <option value="collection_staff">Collection Staff</option>
+              <option value="admin">Administrator</option>
+            </select>
+            <span class="field-error" id="err-reg-role"></span>
+          </div>
+          <div class="form-group" id="reg-canteen-group">
+            <label for="reg-canteen">Assigned Canteen</label>
+            <select id="reg-canteen" name="canteen_id">
+              <option value="">Loading canteens...</option>
+            </select>
+            <span class="field-error" id="err-reg-canteen_id"></span>
+          </div>
+          <div class="form-group hidden" id="reg-centre-group">
+            <label for="reg-centre">Assigned Distribution Centre</label>
+            <select id="reg-centre" name="centre_id">
+              <option value="">Loading centres...</option>
+            </select>
+            <span class="field-error" id="err-reg-centre_id"></span>
+          </div>
+          <button type="submit" class="btn btn-primary" id="reg-submit">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Food Waste Logistics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="dashboard">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Food Waste Logistics</a>
+      <div class="nav-actions">
+        <span id="user-greeting" class="muted"></span>
+        <span id="user-role-badge" class="badge badge-role"></span>
+        <button type="button" class="btn btn-secondary btn-sm" id="logout-btn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="global-alert" class="alert hidden" role="alert"></div>
+
+    <!-- CANTEEN STAFF VIEW -->
+    <section id="view-canteen_staff" class="hidden">
+      <div class="card">
+        <h2>Submit Surplus Food</h2>
+        <form id="surplus-form" novalidate>
+          <div class="form-row form-row-2">
+            <div class="form-group">
+              <label for="food-name">Food Name</label>
+              <input type="text" id="food-name" name="food_name" required placeholder="e.g. Vegetable biryani">
+              <span class="field-error" id="err-surplus-food_name"></span>
+            </div>
+            <div class="form-group">
+              <label for="food-weight">Weight (kg)</label>
+              <input type="number" id="food-weight" name="weight" step="0.01" min="0.01" required placeholder="10">
+              <span class="field-error" id="err-surplus-weight"></span>
+            </div>
+          </div>
+          <div class="form-row form-row-2">
+            <div class="form-group">
+              <label for="food-canteen">Canteen</label>
+              <select id="food-canteen" name="canteen_id" required></select>
+              <span class="field-error" id="err-surplus-canteen_id"></span>
+            </div>
+            <div class="form-group">
+              <label for="food-portion">Portion Size (kg/meal, optional)</label>
+              <input type="number" id="food-portion" name="portion_size" step="0.01" min="0.01" placeholder="Default 0.25">
+              <span class="field-error" id="err-surplus-portion_size"></span>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="surplus-submit">Submit Surplus</button>
+        </form>
+
+        <div id="surplus-result" class="alert alert-info hidden" style="margin-top: 1rem;"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <h3>My Canteen Donation Requests</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="canteen-refresh-btn">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Food</th>
+                <th>Weight (kg)</th>
+                <th>Est. Meals</th>
+                <th>Centre</th>
+                <th>Donation Status</th>
+                <th>Pickup Status</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="canteen-donations-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Submitted Surplus Records</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Food ID</th>
+                <th>Food Name</th>
+                <th>Weight (kg)</th>
+                <th>Portion (kg)</th>
+                <th>Est. Meals</th>
+                <th>Donations</th>
+                <th>Submitted</th>
+              </tr>
+            </thead>
+            <tbody id="canteen-surplus-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISTRIBUTION CENTRE VIEW -->
+    <section id="view-centre" class="hidden">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 id="centre-heading">Distribution Centre</h2>
+            <p class="muted" id="centre-location-text"></p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="centre-refresh-btn">Refresh Requests</button>
+        </div>
+        <form id="centre-capacity-form" class="form-row form-row-2" novalidate>
+          <div class="form-group">
+            <label for="centre-capacity-input">Available Meal Capacity</label>
+            <input type="number" id="centre-capacity-input" min="0" step="1" required>
+            <span class="field-error" id="err-centre-capacity"></span>
+          </div>
+          <div class="form-group" style="justify-content: flex-end;">
+            <button type="submit" class="btn btn-primary">Update Capacity</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Incoming Pending Requests <span class="muted">(auto-refreshes every 30s)</span></h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Food</th>
+                <th>Weight (kg)</th>
+                <th>Est. Meals</th>
+                <th>Canteen</th>
+                <th>Requested At</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="centre-pending-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Handled Donations</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Food</th>
+                <th>Meals</th>
+                <th>Canteen</th>
+                <th>Status</th>
+                <th>Pickup Status</th>
+                <th>Reason / Time</th>
+              </tr>
+            </thead>
+            <tbody id="centre-history-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLECTION STAFF VIEW -->
+    <section id="view-collection_staff" class="hidden">
+      <div class="card">
+        <div class="section-header">
+          <h2>Accepted Donations — Pickup Queue</h2>
+          <button type="button" class="btn btn-secondary btn-sm" id="collection-refresh-btn">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Food</th>
+                <th>Weight (kg)</th>
+                <th>Meals</th>
+                <th>From Canteen</th>
+                <th>To Centre</th>
+                <th>Pickup Status</th>
+                <th>Update Pickup</th>
+              </tr>
+            </thead>
+            <tbody id="collection-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMINISTRATOR VIEW -->
+    <section id="view-admin" class="hidden">
+      <div class="grid grid-4" id="admin-metrics">
+        <div class="card"><div class="stat-label">Surplus Records</div><div class="stat-value" id="metric-surplus">0</div></div>
+        <div class="card"><div class="stat-label">Total Est. Meals</div><div class="stat-value" id="metric-meals">0</div></div>
+        <div class="card"><div class="stat-label">Accepted Donations</div><div class="stat-value" id="metric-accepted">0</div></div>
+        <div class="card"><div class="stat-label">Completed Pickups</div><div class="stat-value" id="metric-completed">0</div></div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <h2>Donation History &amp; Redistribution Records</h2>
+          <button type="button" class="btn btn-secondary btn-sm" id="admin-refresh-btn">Refresh All</button>
+        </div>
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label for="filter-centre">Filter by Centre</label>
+            <select id="filter-centre">
+              <option value="">All Centres</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="filter-status">Filter by Donation Status</label>
+            <select id="filter-status">
+              <option value="">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Accepted">Accepted</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="filter-pickup">Filter by Pickup Status</label>
+            <select id="filter-pickup">
+              <option value="">All Pickup Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Scheduled">Scheduled</option>
+              <option value="Collected">Collected</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Food</th>
+                <th>Meals</th>
+                <th>Canteen</th>
+                <th>Centre</th>
+                <th>Status</th>
+                <th>Pickup</th>
+                <th>Donation Time</th>
+              </tr>
+            </thead>
+            <tbody id="admin-donations-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Distribution Centres</h3>
+          <form id="admin-add-centre-form" novalidate>
+            <div class="form-row form-row-2">
+              <div class="form-group">
+                <label for="new-centre-name">Centre Name</label>
+                <input type="text" id="new-centre-name" required>
+              </div>
+              <div class="form-group">
+                <label for="new-centre-location">Location</label>
+                <input type="text" id="new-centre-location" required>
+              </div>
+            </div>
+            <div class="form-row form-row-3">
+              <div class="form-group">
+                <label for="new-centre-capacity">Capacity (meals)</label>
+                <input type="number" id="new-centre-capacity" min="0" required>
+              </div>
+              <div class="form-group">
+                <label for="new-centre-lat">Latitude</label>
+                <input type="number" id="new-centre-lat" step="any" placeholder="Optional">
+              </div>
+              <div class="form-group">
+                <label for="new-centre-lon">Longitude</label>
+                <input type="number" id="new-centre-lon" step="any" placeholder="Optional">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Add Centre</button>
+          </form>
+          <div class="table-wrap" style="margin-top: 0.9rem;">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Name</th><th>Location</th><th>Capacity</th><th>Update</th></tr>
+              </thead>
+              <tbody id="admin-centres-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Canteens &amp; Settings</h3>
+          <form id="admin-settings-form" class="form-row form-row-2" novalidate>
+            <div class="form-group">
+              <label for="setting-portion-size">Default Portion Size (kg/meal)</label>
+              <input type="number" id="setting-portion-size" step="0.01" min="0.01" required>
+            </div>
+            <div class="form-group" style="justify-content: flex-end;">
+              <button type="submit" class="btn btn-secondary btn-sm">Save Portion Size</button>
+            </div>
+          </form>
+          <hr style="border: none; border-top: 1px solid var(--border); margin: 0.75rem 0;">
+          <form id="admin-add-canteen-form" novalidate>
+            <div class="form-row form-row-2">
+              <div class="form-group">
+                <label for="new-canteen-name">Canteen Name</label>
+                <input type="text" id="new-canteen-name" required>
+              </div>
+              <div class="form-group">
+                <label for="new-canteen-location">Location</label>
+                <input type="text" id="new-canteen-location" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Add Canteen</button>
+          </form>
+          <div class="table-wrap" style="margin-top: 0.9rem;">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Name</th><th>Location</th></tr>
+              </thead>
+              <tbody id="admin-canteens-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>User Management</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
